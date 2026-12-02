@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dragon Ball Ultra Limit | Portal Oficial & Comunidad</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Encabezado principal -->
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <nav class="navbar">
+      <div class="logo">DB <span>ULTRA LIMIT</span></div>
+      <div class="nav-links">
+        <a href="#galeria">Episodios & Clips</a>
+        <a href="#subir">Subir Video</a>
+        <a href="#comunidad">Comunidad</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <span class="badge">SERIE FAN ANIME • VERTICAL 9:16 & HD</span>
+      <h1>DRAGON BALL <span>ULTRA LIMIT</span></h1>
+      <p>Explorá la ruptura dimensional, descargá clips exclusivos para tus edits y compartí tus propias batallas con la comunidad.</p>
+      <div class="hero-buttons">
+        <a href="#galeria" class="btn btn-primary">Ver y Descargar Videos</a>
+        <a href="#subir" class="btn btn-secondary">Subir Mi Video</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sección 1: Galería oficial descargable -->
+  <main class="container">
+    <section id="galeria" class="section">
+      <div class="section-header">
+        <h2>VIDEOS OFICIALES <span>DESCARGABLES</span></h2>
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="episodios">Episodios</button>
+          <button class="filter-btn" data-filter="clips">Clips 9:16</button>
+        </div>
+      </div>
+
+      <div id="official-grid" class="video-grid">
+        <!-- Se carga dinámicamente desde app.js -->
+      </div>
+    </section>
+
+    <!-- Sección 2: Subida interactiva de usuarios -->
+    <section id="subir" class="section upload-section">
+      <div class="section-header">
+        <h2>SUBÍ TU PROPIO <span>VIDEO</span></h2>
+        <p>Cargá un archivo de video desde tu dispositivo o pegá un enlace directo para sumarlo a la galería interactiva.</p>
+      </div>
+
+      <form id="upload-form" class="upload-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="video-title">Título del video *</label>
+            <input type="text" id="video-title" placeholder="Ej: Vegeta SSJ3 Blue vs La Grieta" required />
+          </div>
+          <div class="form-group">
+            <label for="video-author">Tu nombre o canal *</label>
+            <input type="text" id="video-author" placeholder="Ej: SaiyajinEditz" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="video-file">Seleccionar archivo de video (MP4 / WebM)</label>
+            <input type="file" id="video-file" accept="video/*" />
+          </div>
+          <div class="form-group">
+            <label for="video-url">O pegá URL directa del video (.mp4)</label>
+            <input type="url" id="video-url" placeholder="https://ejemplo.com/mi-video.mp4" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="video-desc">Descripción breve</label>
+          <textarea id="video-desc" rows="2" placeholder="Contanos de qué trata tu escena o edit..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width">Publicar en la Galería</button>
+      </form>
+    </section>
+
+    <!-- Sección 3: Galería de la Comunidad -->
+    <section id="comunidad" class="section">
+      <div class="section-header">
+        <h2>APORTES DE LA <span>COMUNIDAD</span></h2>
+        <button id="clear-community" class="btn-small">Limpiar aportes locales</button>
+      </div>
+      <div id="community-grid" class="video-grid">
+        <!-- Videos subidos por el visitante -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Reproductor -->
+  <div id="player-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="close-modal" class="close-btn">&times;</button>
+      <video id="modal-video" controls playsinline></video>
+      <div class="modal-info">
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+        <a id="modal-download" href="#" download class="btn btn-primary">⬇ Descargar Video</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p><strong>Dragon Ball Ultra Limit</strong> — Proyecto Fan Sin Fines de Lucro inspirado en la obra de Akira Toriyama.</p>
+    <p class="footer-sub">Comunidad oficial vinculada desde YouTube.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
